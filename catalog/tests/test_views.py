@@ -493,6 +493,12 @@ class BookDetailAvailabilityTest(TestCase):
         response = self.get(book)
         self.assertContains(response, '0 of 2 copies available')
         self.assertContains(response, 'Next one back: February 1, 2027')
+        self.assertNotContains(response, 'Next one back: March 1, 2027')
+        content = response.content.decode()
+        self.assertLess(content.index('0 of 2'), content.index('Next one back'))
+        self.assertLess(
+            content.index('Next one back: February 1, 2027'),
+            content.index('<h4>Copies'))
 
     def test_maintenance_and_reserved_show_no_date(self):
         S = BookInstance.LoanStatus

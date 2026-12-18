@@ -2,8 +2,6 @@ from django.shortcuts import render
 
 # Create your views here.
 
-from django.db.models import Count, Min, Q
-
 from .models import Book, Author, BookInstance, Genre, Language
 
 def index(request):
@@ -46,14 +44,18 @@ class BookDetailView(generic.DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        on_loan = BookInstance.LoanStatus.ON_LOAN
-        stats = self.object.bookinstance_set.aggregate(
-            copies_total=Count('id'),
-            copies_available=Count(
-                'id', filter=Q(status=BookInstance.LoanStatus.AVAILABLE)),
-            next_due_back=Min('due_back', filter=Q(status=on_loan)),
+        # One read of the copies feeds both the summary and the list.
+        copies = list(self.object.bookinstance_set.all())
+        status = BookInstance.LoanStatus
+        due_dates = [c.due_back for c in copies
+                     if c.status == status.ON_LOAN and c.due_back]
+        context.update(
+            copies=copies,
+            copies_total=len(copies),
+            copies_available=sum(
+                1 for c in copies if c.status == status.AVAILABLE),
+            next_due_back=min(due_dates, default=None),
         )
-        context.update(stats)
         return context
 
 class AuthorListView(generic.ListView):
