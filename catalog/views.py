@@ -42,6 +42,22 @@ class BookDetailView(generic.DetailView):
     """Generic class-based detail view for a book."""
     model = Book
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # One read of the copies feeds both the summary and the list.
+        copies = list(self.object.bookinstance_set.all())
+        status = BookInstance.LoanStatus
+        due_dates = [c.due_back for c in copies
+                     if c.status == status.ON_LOAN and c.due_back]
+        context.update(
+            copies=copies,
+            copies_total=len(copies),
+            copies_available=sum(
+                1 for c in copies if c.status == status.AVAILABLE),
+            next_due_back=min(due_dates, default=None),
+        )
+        return context
+
 class AuthorListView(generic.ListView):
     """Generic class-based list view for a list of authors."""
     model = Author

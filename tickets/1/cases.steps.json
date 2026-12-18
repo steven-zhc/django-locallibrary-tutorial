@@ -1,0 +1,57 @@
+[
+  {
+    "hash": "8480d2a7231d40331607d7230cf3283b5b76d48df2a7da1da8b61f35e3030dc5",
+    "sentence": "Open /.",
+    "step": "do: open /"
+  },
+  {
+    "hash": "98d4da1909d12ce3813e0762d7e4f58c39b51515e9c8564c6e7ed02240fa3780",
+    "sentence": "Click the link to the list of all books.",
+    "step": "do: click the link to the list of all books"
+  },
+  {
+    "hash": "7e3965aa8bcacbb9fc822fc49c2439b4636fba60f5a79d75762005dd6abf199e",
+    "sentence": "Click the title \"Foundation\" in the list of books.",
+    "step": "do: click the title \"Foundation\" in the list of books"
+  },
+  {
+    "hash": "635a23dba4ad910e35e9aa4ad936e8c3150968edc990ebd5a7050b10f4e308a9",
+    "sentence": "Check that the page says \"2 of 3 copies available\".",
+    "step": "check: the page contains \"2 of 3 copies available\""
+  },
+  {
+    "hash": "c863cee95e8bcf1822810277ec4109d30e8ef2ae67261641e9fe049c1902308b",
+    "sentence": "Check that the page does not say \"Next one back\".",
+    "step": "check: the page does not contain \"Next one back\""
+  },
+  {
+    "hash": "3f5e775ce690d2b39a6d5a9a379bd7c449ae433984cb74be75fcef9fb5270d2e",
+    "sentence": "Look at the page: is the line \"2 of 3 copies available\" above the heading \"Copies\" and the list of copies?",
+    "step": "look: is the line \"2 of 3 copies available\" above the heading \"Copies\" and the list of copies?"
+  },
+  {
+    "hash": "336e4de6b72f05d5cc690d9ee9d4903c858f5a2a1a2559d9d5d2057292032090",
+    "sentence": "Click the title \"Dune\" in the list of books.",
+    "step": "do: click the title \"Dune\" in the list of books"
+  },
+  {
+    "hash": "9798fdfd46c8f07f082fcc13db05cf2f05c0355ffc4848a9a04a571cc2021b43",
+    "sentence": "Check that the page says \"0 of 2 copies available\".",
+    "step": "check: the page contains \"0 of 2 copies available\""
+  },
+  {
+    "hash": "3eaf332bdab24d28868dee8c4576d0540f6dabddbe6353e974f5193e8f208110",
+    "sentence": "Check that the page says \"Next one back: February 1, 2027\".",
+    "step": "check: the page contains \"Next one back: February 1, 2027\""
+  },
+  {
+    "hash": "18af444f8a18f2dd43052cd744f1a4cc6d8439a4db95886dc0cb3e909a6f1332",
+    "sentence": "Check that the page does not say \"Next one back: March 1, 2027\".",
+    "step": "check: the page does not contain \"Next one back: March 1, 2027\""
+  },
+  {
+    "hash": "8e3f40d565dc178b3332594067a304ea8f708551eac93a8186b69afe6c75fc11",
+    "sentence": "Look at the page: are the lines \"0 of 2 copies available\" and \"Next one back\" above the heading \"Copies\" and the list of copies?",
+    "step": "look: are the lines \"0 of 2 copies available\" and \"Next one back\" above the heading \"Copies\" and the list of copies?"
+  }
+]
