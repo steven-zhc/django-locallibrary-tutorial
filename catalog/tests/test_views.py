@@ -453,3 +453,57 @@ class ContentSecurityPolicyTest(TestCase):
         self.assertEqual(
             response.headers['Content-Security-Policy'],
             "default-src 'self'; style-src 'self' https://cdn.jsdelivr.net")
+
+
+class BookDetailAvailabilityTest(TestCase):
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.author = Author.objects.create(first_name='A', last_name='B')
+        cls.language = Language.objects.create(name='English')
+
+    def make_book(self, statuses):
+        book = Book.objects.create(
+            title='T', summary='S', isbn='123', author=self.author,
+            language=self.language)
+        for status, due in statuses:
+            BookInstance.objects.create(
+                book=book, imprint='i', status=status, due_back=due)
+        return book
+
+    def get(self, book):
+        return self.client.get(reverse('book-detail', args=[book.pk]))
+
+    def test_some_available(self):
+        S = BookInstance.LoanStatus
+        book = self.make_book([
+            (S.AVAILABLE, None), (S.AVAILABLE, None),
+            (S.ON_LOAN, datetime.date(2027, 2, 1))])
+        response = self.get(book)
+        self.assertContains(response, '2 of 3 copies available')
+        self.assertNotContains(response, 'Next one back')
+        content = response.content.decode()
+        self.assertLess(content.index('2 of 3'), content.index('<h4>Copies'))
+
+    def test_all_on_loan_shows_earliest_due(self):
+        S = BookInstance.LoanStatus
+        book = self.make_book([
+            (S.ON_LOAN, datetime.date(2027, 3, 1)),
+            (S.ON_LOAN, datetime.date(2027, 2, 1))])
+        response = self.get(book)
+        self.assertContains(response, '0 of 2 copies available')
+        self.assertContains(response, 'Next one back: February 1, 2027')
+
+    def test_maintenance_and_reserved_show_no_date(self):
+        S = BookInstance.LoanStatus
+        book = self.make_book([
+            (S.MAINTENANCE, datetime.date(2027, 2, 1)),
+            (S.RESERVED, datetime.date(2027, 3, 1))])
+        response = self.get(book)
+        self.assertContains(response, '0 of 2 copies available')
+        self.assertNotContains(response, 'Next one back')
+
+    def test_no_copies_shows_no_count_line(self):
+        response = self.get(self.make_book([]))
+        self.assertNotContains(response, 'copies available')
+        self.assertContains(response, 'The library has no copies of this book')
