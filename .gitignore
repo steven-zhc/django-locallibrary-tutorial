@@ -96,3 +96,5 @@ ENV/
 
 # macOS specific
 .DS_Store
+# The seeds share their helpers in e2e/seeds/lib/, which the packaging rule above would hide.
+!e2e/seeds/lib/
